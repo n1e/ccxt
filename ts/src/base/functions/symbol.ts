@@ -270,7 +270,7 @@ export function symbolToStandard(symbol: string, options: {
     return `${parsed.base}/${parsed.quote}`;
 }
 
-export function symbolFromStandard(symbol: string, format: SymbolFormat | SymbolFormatConfig): string | undefined {
+export function symbolFromStandard(symbol: string, format: string | SymbolFormatConfig): string | undefined {
     if (!symbol || !symbol.includes('/')) {
         return symbol;
     }
@@ -297,7 +297,7 @@ export function symbolFromStandard(symbol: string, format: SymbolFormat | Symbol
     }
 }
 
-export function convertSymbol(symbol: string, targetFormat: SymbolFormat | SymbolFormatConfig, options: {
+export function convertSymbol(symbol: string, targetFormat: string | SymbolFormatConfig, options: {
     quoteCurrencies?: string[];
     baseCurrencies?: string[];
     defaultQuote?: string;
@@ -321,7 +321,7 @@ export function convertSymbol(symbol: string, targetFormat: SymbolFormat | Symbo
     return symbolFromStandard(`${base}/${quote}`, targetFormat);
 }
 
-export function detectSymbolFormat(symbol: string): SymbolFormat | undefined {
+export function detectSymbolFormat(symbol: string): string | undefined {
     const separator = detectSeparator(symbol);
     if (separator) {
         if (separator === '/') return 'standard';
@@ -341,7 +341,7 @@ export function detectSymbolFormat(symbol: string): SymbolFormat | undefined {
 }
 
 export function getExchangeFormatConfig(exchangeId: string): SymbolFormatConfig | undefined {
-    const formatMap: Dictionary<SymbolFormat> = {
+    const formatMap: Dictionary<string> = {
         'binance': 'binance',
         'binanceus': 'binance',
         'binanceusdm': 'binance',
@@ -388,9 +388,3 @@ export function isValidSymbol(symbol: string, options: {
     const parsed = parseSymbol(symbol, options);
     return parsed !== undefined && parsed.base.length > 0 && parsed.quote.length > 0;
 }
-
-export {
-    COMMON_QUOTE_CURRENCIES,
-    COMMON_BASE_CURRENCIES,
-    EXCHANGE_SYMBOL_FORMATS,
-};
